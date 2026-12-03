@@ -16,7 +16,7 @@ const Settings = {
             <div class="token-name">${this.escapeHtml(t.name)}</div>
             <div class="token-date">${new Date(t.createdAt).toLocaleDateString()}</div>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="Settings.deleteToken('${t.id}')">Revoke</button>
+          <button class="btn btn-danger btn-sm" onclick="Settings.deleteToken('${t.id}')"><i class="pi pi-trash"></i> Revoke</button>
         </li>`
         )
         .join('');

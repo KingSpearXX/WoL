@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="WoL">
+  <rect width="512" height="512" rx="96" fill="#1e293b"/>
+  <g transform="translate(256,196) scale(7.5) translate(-12,-12)" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+    <line x1="12" y1="2" x2="12" y2="12"/>
+  </g>
+  <text x="256" y="392" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="62" font-weight="700" fill="#ffffff">WoL</text>
+</svg>

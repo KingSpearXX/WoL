@@ -5,12 +5,29 @@ const App = {
   installPrompt: null,
 
   views: ['setup', 'login', 'app', 'settings'],
+  shellViews: ['app', 'settings'],
 
   show(viewName) {
     this.views.forEach((v) => {
       document.getElementById(`view-${v}`).classList.toggle('active', v === viewName);
     });
+    document.getElementById('shell').classList.toggle('active', this.shellViews.includes(viewName));
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      link.classList.toggle('active', link.dataset.view === viewName);
+    });
     this.currentView = viewName;
+  },
+
+  navigate(viewName) {
+    this.setDrawerOpen(false);
+    if (viewName === this.currentView) return;
+    this.show(viewName);
+    if (viewName === 'settings') Settings.load();
+  },
+
+  setDrawerOpen(isOpen) {
+    document.getElementById('drawer').hidden = !isOpen;
+    document.getElementById('drawer-mask').hidden = !isOpen;
   },
 
   async checkStatus() {
@@ -59,13 +76,12 @@ const App = {
     }
 
     // Nav buttons
-    document.getElementById('btn-settings').addEventListener('click', () => {
-      this.show('settings');
-      Settings.load();
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => this.navigate(link.dataset.view));
     });
-    document.getElementById('btn-back').addEventListener('click', () => {
-      this.show('app');
-    });
+    document.getElementById('btn-menu').addEventListener('click', () => this.setDrawerOpen(true));
+    document.getElementById('btn-drawer-close').addEventListener('click', () => this.setDrawerOpen(false));
+    document.getElementById('drawer-mask').addEventListener('click', () => this.setDrawerOpen(false));
     document.getElementById('btn-logout').addEventListener('click', async () => {
       await fetch('/api/auth/logout', { method: 'POST' });
       this.show('login');

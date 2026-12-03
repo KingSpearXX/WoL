@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0f1117">
+  <meta name="theme-color" content="#1e293b">
   <title>WoL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/primeicons@7/primeicons.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
 </head>
 <body>
-  <div class="container">
 
-    <!-- Setup View -->
-    <div id="view-setup" class="view">
+  <!-- Setup View (auth layout) -->
+  <div id="view-setup" class="auth-layout">
+    <div class="auth-inner">
+      <div class="auth-brand">WoL</div>
       <div class="card">
-        <h1>Welcome to WoL</h1>
-        <h2>Create your admin account</h2>
+        <h1 class="auth-title">Welcome</h1>
+        <p class="auth-subtitle">Create your admin account</p>
         <div id="setup-error" class="alert alert-error" style="display:none"></div>
         <form id="setup-form">
           <div class="form-group">
@@ -28,16 +33,19 @@
             <label for="setup-password">Password (min 8 characters)</label>
             <input type="password" id="setup-password" minlength="8" autocomplete="new-password" required>
           </div>
-          <button type="submit" class="btn btn-primary">Create Account</button>
+          <button type="submit" class="btn btn-primary btn-block">Create account</button>
         </form>
       </div>
     </div>
+  </div>
 
-    <!-- Login View -->
-    <div id="view-login" class="view">
+  <!-- Login View (auth layout) -->
+  <div id="view-login" class="auth-layout">
+    <div class="auth-inner">
+      <div class="auth-brand">WoL</div>
       <div class="card">
-        <h1>WoL</h1>
-        <h2>Sign in to continue</h2>
+        <h1 class="auth-title">Sign in</h1>
+        <p class="auth-subtitle">Sign in to continue</p>
         <div id="login-error" class="alert alert-error" style="display:none"></div>
         <form id="login-form">
           <div class="form-group">
@@ -48,70 +56,101 @@
             <label for="login-password">Password</label>
             <input type="password" id="login-password" autocomplete="current-password" required>
           </div>
-          <button type="submit" class="btn btn-primary">Sign In</button>
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
         </form>
-        <button id="webauthn-login-btn" class="btn btn-ghost mt-16" style="display:none">
-          Sign in with Biometrics
+        <button id="webauthn-login-btn" class="btn btn-outlined btn-block mt-12" style="display:none">
+          <i class="pi pi-key"></i> Sign in with biometrics
         </button>
       </div>
     </div>
+  </div>
 
-    <!-- App View -->
-    <div id="view-app" class="view">
-      <div class="nav">
-        <span class="nav-title">WoL</span>
-        <div class="nav-actions">
-          <button id="btn-settings" class="btn btn-ghost btn-sm">Settings</button>
-          <button id="btn-logout" class="btn btn-ghost btn-sm">Logout</button>
-        </div>
+  <!-- App shell (default layout) -->
+  <div id="shell" class="shell">
+    <header class="topbar">
+      <button id="btn-menu" class="btn btn-icon lg-hidden" aria-label="Open menu"><i class="pi pi-bars"></i></button>
+      <span class="topbar-brand">WoL</span>
+      <div class="topbar-actions">
+        <button id="btn-logout" class="btn btn-icon" aria-label="Sign out" title="Sign out"><i class="pi pi-sign-out"></i></button>
       </div>
+    </header>
 
-      <div id="install-banner" class="install-banner">
-        Install WoL App
-      </div>
+    <div class="shell-body">
+      <aside class="sidebar">
+        <ul class="sidebar-nav">
+          <li><button class="nav-link" data-view="app"><i class="pi pi-power-off"></i><span>Wake</span></button></li>
+          <li><button class="nav-link" data-view="settings"><i class="pi pi-cog"></i><span>Settings</span></button></li>
+        </ul>
+        <p class="sidebar-footer">WoL v1.0.0</p>
+      </aside>
 
-      <div class="card">
-        <div class="device-select">
-          <select id="target-select"></select>
+      <main class="content">
+        <!-- Wake View -->
+        <div id="view-app" class="view page">
+          <div class="page-header">
+            <h1 class="page-title">Wake</h1>
+            <p class="page-subtitle">Send a magic packet to power on a machine.</p>
+          </div>
+
+          <div id="install-banner" class="install-banner">
+            <i class="pi pi-download"></i> Install WoL app
+          </div>
+
+          <div class="card">
+            <label for="target-select">Device</label>
+            <select id="target-select"></select>
+            <div class="wake-container">
+              <button id="wake-btn" class="wake-btn" aria-label="Wake">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                  <line x1="12" y1="2" x2="12" y2="12"/>
+                </svg>
+              </button>
+              <div id="wake-status" class="wake-status"></div>
+            </div>
+          </div>
         </div>
-        <div class="wake-container">
-          <button id="wake-btn" class="wake-btn" aria-label="Wake">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
-              <line x1="12" y1="2" x2="12" y2="12"/>
-            </svg>
-          </button>
-          <div id="wake-status" class="wake-status"></div>
+
+        <!-- Settings View -->
+        <div id="view-settings" class="view page">
+          <div class="page-header">
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Sign-in methods and API access.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Biometric authentication</h2>
+            <p class="section-desc">Register a fingerprint or face for quick sign-in.</p>
+            <div id="biometric-status"></div>
+            <button id="btn-register-biometric" class="btn btn-primary"><i class="pi pi-key"></i> Register biometric</button>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">API tokens</h2>
+            <p class="section-desc">Personal access tokens for API use.</p>
+            <div id="new-token-reveal" class="token-reveal" style="display:none"></div>
+            <div class="input-row">
+              <input type="text" id="token-name" placeholder="Token name">
+              <button id="btn-create-token" class="btn btn-primary"><i class="pi pi-plus"></i> Generate</button>
+            </div>
+            <ul id="token-list" class="token-list"></ul>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
 
-    <!-- Settings View -->
-    <div id="view-settings" class="view">
-      <div class="nav">
-        <span class="nav-title">Settings</span>
-        <button id="btn-back" class="btn btn-ghost btn-sm">Back</button>
+    <!-- Mobile drawer -->
+    <div id="drawer-mask" class="drawer-mask" hidden></div>
+    <aside id="drawer" class="drawer" hidden>
+      <div class="drawer-header">
+        <span>WoL</span>
+        <button id="btn-drawer-close" class="btn btn-icon" aria-label="Close menu"><i class="pi pi-times"></i></button>
       </div>
-
-      <div class="card section">
-        <div class="section-title">Biometric Authentication</div>
-        <p class="text-sm text-muted" style="margin-bottom:12px">Register a fingerprint or face for quick sign-in.</p>
-        <div id="biometric-status"></div>
-        <button id="btn-register-biometric" class="btn btn-primary">Register Biometric</button>
-      </div>
-
-      <div class="card section">
-        <div class="section-title">API Tokens</div>
-        <p class="text-sm text-muted" style="margin-bottom:12px">Personal access tokens for API use.</p>
-        <div id="new-token-reveal" class="token-reveal" style="display:none"></div>
-        <div class="form-group" style="display:flex;gap:8px">
-          <input type="text" id="token-name" placeholder="Token name">
-          <button id="btn-create-token" class="btn btn-primary btn-sm" style="white-space:nowrap">Generate</button>
-        </div>
-        <ul id="token-list" class="token-list"></ul>
-      </div>
-    </div>
-
+      <ul class="sidebar-nav">
+        <li><button class="nav-link" data-view="app"><i class="pi pi-power-off"></i><span>Wake</span></button></li>
+        <li><button class="nav-link" data-view="settings"><i class="pi pi-cog"></i><span>Settings</span></button></li>
+      </ul>
+    </aside>
   </div>
 
   <script src="https://unpkg.com/@simplewebauthn/browser@11/dist/bundle/index.umd.min.js"></script>
