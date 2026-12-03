@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wol-v2-obms-2';
+const CACHE_NAME = 'wol-v2-obms-3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -35,16 +35,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets
+  // Network-first for static assets so deploys show up immediately; cache is the offline fallback
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).then((response) => {
+    fetch(event.request)
+      .then((response) => {
         if (response.ok && url.origin === self.location.origin) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
