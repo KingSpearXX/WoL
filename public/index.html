@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/primeicons@7/primeicons.css">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="manifest" href="/manifest.json">
+  <!-- use-credentials: the app sits behind Cloudflare Access, which redirects cookieless manifest fetches to its login page -->
+  <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
 </head>
