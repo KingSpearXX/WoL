@@ -83,7 +83,27 @@ function sendSubnetBroadcast(packet, port) {
   });
 }
 
-// Method 4: etherwake / wakeonlan CLI tool (if installed)
+// Method 4: Unicast directly to target IP (required by many Intel NICs)
+// Must inject a static ARP entry first — off machines won't reply to ARP,
+// so the kernel would drop the packet before it ever leaves the NIC.
+function sendUnicast(packet, ip, mac, port) {
+  return new Promise((resolve, reject) => {
+    const normalizedMac = mac.replace(/[:-]/g, ':').toLowerCase();
+    // Seed the ARP cache so the kernel knows where to send the unicast frame
+    execFile('arp', ['-s', ip, normalizedMac], (arpErr) => {
+      // Ignore arp errors (may lack permission) — still try sending
+      const socket = dgram.createSocket('udp4');
+      socket.once('error', (err) => { socket.close(); reject(err); });
+      socket.send(packet, 0, packet.length, port, ip, (err) => {
+        socket.close();
+        if (err) return reject(err);
+        resolve(`unicast:${ip}:${port}`);
+      });
+    });
+  });
+}
+
+// Method 5: etherwake / wakeonlan CLI tool (if installed)
 function sendCli(mac) {
   return new Promise((resolve, reject) => {
     // Try etherwake first, then wakeonlan
@@ -97,7 +117,7 @@ function sendCli(mac) {
   });
 }
 
-async function wake(mac, { address = '255.255.255.255', port = 9 } = {}) {
+async function wake(mac, { address = '255.255.255.255', port = 9, ip = null } = {}) {
   const packet = createMagicPacket(mac);
   const methods = [
     { name: 'dgram', fn: () => sendDgram(packet, address, port) },
@@ -105,6 +125,12 @@ async function wake(mac, { address = '255.255.255.255', port = 9 } = {}) {
     { name: 'subnet', fn: () => sendSubnetBroadcast(packet, port) },
     { name: 'cli', fn: () => sendCli(mac) },
   ];
+
+  // Intel NICs commonly require unicast delivery — add when IP is configured
+  if (ip) {
+    methods.push({ name: 'unicast:9', fn: () => sendUnicast(packet, ip, mac, 9) });
+    methods.push({ name: 'unicast:7', fn: () => sendUnicast(packet, ip, mac, 7) });
+  }
 
   const results = [];
   const errors = [];

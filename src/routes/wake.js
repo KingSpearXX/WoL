@@ -19,7 +19,7 @@ router.post('/', authenticate, generalLimiter, async (req, res) => {
       return res.status(400).json({ error: 'Unknown target' });
     }
 
-    await wolService.wake(target.mac, { address: config.broadcastAddress });
+    await wolService.wake(target.mac, { address: config.broadcastAddress, ip: target.ip || null });
     res.json({ ok: true, target: target.name });
   } catch (err) {
     console.error('WoL error:', err);

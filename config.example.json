@@ -9,7 +9,13 @@
     {
       "id": "my-pc",
       "name": "My PC",
-      "mac": "AA:BB:CC:DD:EE:FF"
+      "mac": "AA:BB:CC:DD:EE:FF",
+      "ip": "192.168.1.100"
+    },
+    {
+      "id": "my-amd-pc",
+      "name": "AMD PC (broadcast only)",
+      "mac": "BB:CC:DD:EE:FF:AA"
     }
   ]
 }
