@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wol-v2-obms-3';
+const CACHE_NAME = 'wol-v2-obms-4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

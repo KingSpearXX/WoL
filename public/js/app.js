@@ -35,6 +35,8 @@ const App = {
       const res = await fetch('/api/status');
       const data = await res.json();
 
+      sessionStorage.removeItem('cfReloaded');
+
       if (!data.setup) {
         this.show('setup');
         return;
@@ -48,7 +50,15 @@ const App = {
       } else {
         this.show('login');
       }
-    } catch {
+    } catch (err) {
+      // Network-level failure = Cloudflare Access session expired (see wake.js).
+      // Reload once so Access can show its login instead of a dead app screen.
+      if (err instanceof TypeError && navigator.onLine && !sessionStorage.getItem('cfReloaded')) {
+        sessionStorage.setItem('cfReloaded', '1');
+        location.reload();
+        return;
+      }
+      sessionStorage.removeItem('cfReloaded');
       this.show('login');
     }
   },

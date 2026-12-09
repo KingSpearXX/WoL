@@ -34,6 +34,14 @@ const Wake = {
       btn.className = 'wake-btn success';
       status.textContent = `Packet sent to ${data.target}`;
     } catch (err) {
+      // A network-level TypeError ("Failed to fetch") here almost always means the
+      // Cloudflare Access session expired: the API call was redirected cross-origin
+      // to the Access login and blocked. Reload so the browser shows the login.
+      if (err instanceof TypeError) {
+        status.textContent = 'Session expired, signing in again...';
+        setTimeout(() => location.reload(), 1000);
+        return;
+      }
       btn.className = 'wake-btn error';
       status.textContent = err.message || 'Failed to send packet';
     }
